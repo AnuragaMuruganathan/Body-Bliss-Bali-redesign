@@ -6,3 +6,6 @@ out/
 .source-audit/
 asset-masters/
 .vercel/
+
+.vercel
+.env*
