@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Body Bliss Bali — Complete UI/UX & Vercel Audit</title>
+  <style>
+    :root {
+      --ink: #242b3d;
+      --muted: #626b7d;
+      --paper: #f7f5f0;
+      --card: #ffffff;
+      --line: #dcdfe5;
+      --blue: #606b8d;
+      --cream: #fff2dc;
+      --coral: #f19988;
+      --high: #a43b38;
+      --high-bg: #fff0ee;
+      --medium: #875b08;
+      --medium-bg: #fff6df;
+      --low: #345f54;
+      --low-bg: #edf7f2;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    a { color: var(--blue); text-underline-offset: 3px; }
+    code, pre {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    }
+    code { font-size: 0.92em; overflow-wrap: anywhere; }
+    pre {
+      margin: 14px 0 0;
+      padding: 18px;
+      overflow-x: auto;
+      border-radius: 10px;
+      background: #202635;
+      color: #f7f5f0;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .shell { width: min(1180px, calc(100% - 40px)); margin-inline: auto; }
+    .hero {
+      padding: 58px 0 38px;
+      background: var(--ink);
+      color: #fff;
+    }
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--coral);
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, h4 { margin: 0; line-height: 1.18; }
+    h1 { max-width: 840px; font-size: clamp(34px, 6vw, 66px); letter-spacing: -0.045em; }
+    h2 { font-size: clamp(25px, 3vw, 36px); letter-spacing: -0.025em; }
+    h3 { font-size: 18px; }
+    p { margin: 10px 0 0; }
+    .hero-copy { max-width: 770px; margin-top: 18px; color: #d7dce8; font-size: 17px; }
+    .audit-stamp {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      margin-top: 26px;
+      color: #d7dce8;
+      font-size: 13px;
+    }
+    .notice {
+      margin-top: 24px;
+      padding: 14px 16px;
+      border-left: 4px solid var(--coral);
+      background: rgb(255 255 255 / 8%);
+      color: #fff;
+    }
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 650;
+    }
+    section { padding-top: 36px; }
+    .section-intro { max-width: 800px; margin-top: 8px; color: var(--muted); }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .summary-card {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--card);
+    }
+    .summary-card strong { display: block; font-size: 32px; line-height: 1; }
+    .summary-card span { display: block; margin-top: 8px; color: var(--muted); font-size: 13px; }
+    .callout {
+      margin-top: 18px;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--cream);
+    }
+    .callout strong { color: var(--ink); }
+    .priority-list { margin: 14px 0 0; padding-left: 22px; }
+    .priority-list li + li { margin-top: 8px; }
+    .findings { display: grid; gap: 12px; margin-top: 20px; }
+    .finding {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-left-width: 4px;
+      border-radius: var(--radius);
+      background: var(--card);
+    }
+    .finding.high { border-left-color: var(--high); }
+    .finding.medium { border-left-color: var(--medium); }
+    .finding.low { border-left-color: var(--low); }
+    .finding-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .id { color: var(--muted); font-family: Consolas, monospace; font-size: 12px; font-weight: 700; }
+    .badge, .status {
+      display: inline-flex;
+      align-items: center;
+      min-height: 23px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: 0.02em;
+    }
+    .badge.high { background: var(--high-bg); color: var(--high); }
+    .badge.medium { background: var(--medium-bg); color: var(--medium); }
+    .badge.low { background: var(--low-bg); color: var(--low); }
+    .status { margin-left: auto; background: #eef0f4; color: var(--muted); font-weight: 600; }
+    .finding p { color: #41495a; }
+    .finding p + p { margin-top: 7px; }
+    .finding .ref { color: var(--muted); font-size: 12px; }
+    .label { color: var(--ink); font-weight: 750; }
+    .table-wrap { margin-top: 18px; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+    table { width: 100%; border-collapse: collapse; background: var(--card); font-size: 13px; }
+    th, td { padding: 13px 15px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: #eceef2; color: var(--ink); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; }
+    tr:last-child td { border-bottom: 0; }
+    .pass { color: var(--low); font-weight: 700; }
+    .warn { color: var(--medium); font-weight: 700; }
+    .fail { color: var(--high); font-weight: 700; }
+    .steps { margin: 18px 0 0; padding-left: 24px; }
+    .steps li { padding-left: 5px; }
+    .steps li + li { margin-top: 12px; }
+    .checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; margin: 16px 0 0; padding: 0; list-style: none; }
+    .checks li { padding-left: 20px; position: relative; }
+    .checks li::before { content: "✓"; position: absolute; left: 0; color: var(--low); font-weight: 800; }
+    footer { margin-top: 42px; padding: 26px 0 38px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    @media (max-width: 720px) {
+      .shell { width: min(100% - 24px, 1180px); }
+      .hero { padding-top: 38px; }
+      .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .checks { grid-template-columns: 1fr; }
+      .status { width: 100%; margin-left: 0; }
+      .finding { padding: 16px; }
+      th, td { min-width: 145px; }
+    }
+    @media print {
+      body { background: #fff; font-size: 11px; }
+      .hero { padding: 24px 0; background: #fff; color: #000; }
+      .hero-copy, .audit-stamp { color: #333; }
+      .notice { color: #000; border: 1px solid #999; background: #fff; }
+      .toc { display: none; }
+      .shell { width: 100%; }
+      section { padding-top: 22px; }
+      .finding, .summary-card, .callout { break-inside: avoid; }
+      .finding { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="shell">
+      <p class="eyebrow">Body Bliss Bali · Read-only audit</p>
+      <h1>Complete UI/UX &amp; Vercel audit</h1>
+      <p class="hero-copy">A production review of responsive design, navigation, accessibility, content, imagery, performance, and deployment readiness. Findings are evidence-led; preferences and unverified device behavior are labeled separately.</p>
+      <div class="audit-stamp">
+        <span>27 November 2026</span>
+        <span>Next.js 16.4.6 · React 19.3.1</span>
+        <span>Production preview: 127.0.0.1:3001</span>
+      </div>
+      <div class="notice"><strong>No implementation or configuration was changed.</strong> The only new project file is this report: <code>vercel-ui-ux-audit.html</code>.</div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <nav class="toc" aria-label="Report sections">
+      <a href="#summary">Summary</a>
+      <a href="#responsive">Responsive &amp; navigation</a>
+      <a href="#visual">Visual, content &amp; UI</a>
+      <a href="#accessibility">Accessibility</a>
+      <a href="#performance">Performance &amp; Vercel</a>
+      <a href="#spacing">Spacing inventory</a>
+      <a href="#optimization">Optimization plan</a>
+      <a href="#seo">SEO</a>
+      <a href="#verification">Verification &amp; strengths</a>
+    </nav>
+
+    <section id="summary">
+      <h2>Executive summary</h2>
+      <p class="section-intro">The site has a strong original identity and works well at 1280×720 and 393×852, but it is not ready to be called fully audited for every device. The highest-value fixes are navigation reliability, landscape responsiveness, coral contrast, and no-JavaScript resilience.</p>
+      <div class="summary-grid">
+        <div class="summary-card"><strong>33</strong><span>Total findings</span></div>
+        <div class="summary-card"><strong>4</strong><span>High priority</span></div>
+        <div class="summary-card"><strong>17</strong><span>Medium priority</span></div>
+        <div class="summary-card"><strong>12</strong><span>Low priority / refinement</span></div>
+      </div>
+      <div class="callout">
+        <strong>First six actions:</strong>
+        <ol class="priority-list">
+          <li>Verify and repair the mobile menu’s pointer/touch behavior on a physical phone.</li>
+          <li>Add short-height and landscape layouts; do not use width alone to choose the desktop hero.</li>
+          <li>Replace coral for small text and focus indicators with a contrast-safe derivative.</li>
+          <li>Keep content visible by default when JavaScript or hydration fails.</li>
+          <li>Clarify the mobile carousel without play/pause controls or slide numbers.</li>
+          <li>Build local responsive AVIF/WebP derivatives before enabling <code>images.unoptimized</code>.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="responsive">
+      <h2>Responsive design &amp; navigation</h2>
+      <p class="section-intro">Eight findings covering touch behavior, breakpoints, carousel use, focus, and navigation consistency.</p>
+      <div class="findings">
+        <article class="finding high" id="r01">
+          <div class="finding-head"><span class="id">R01</span><span class="badge high">High</span><span class="status">Emulator confirmed · device unverified</span></div>
+          <h3>Mobile pointer taps did not open the navigation</h3>
+          <p><span class="label">Evidence.</span> Element and coordinate taps left <code>aria-expanded="false"</code> in development and production emulation. Enter opened and closed the menu correctly. The issue persisted after adding separate pointer handling. The current <code>onPointerUp</code> also does not restrict activation to the primary button, so a right-click can toggle it.</p>
+          <p><span class="label">Impact.</span> If reproduced on a physical device, the primary navigation is unusable by touch. This is currently a confirmed emulator failure, not proof that every phone fails.</p>
+          <p><span class="label">Recommendation.</span> Test Safari iOS and Chrome Android first. If confirmed, simplify to one standards-based click handler rather than layering more pointer workarounds.</p>
+          <p class="ref">Reference: <code>components/body-bliss-site.tsx</code>, <code>menu-toggle</code>, <code>menuPointerRef</code>, <code>onPointerUp</code>, and <code>onClick</code>.</p>
+        </article>
+
+        <article class="finding high" id="r02">
+          <div class="finding-head"><span class="id">R02</span><span class="badge high">High</span><span class="status">Confirmed at 852×393</span></div>
+          <h3>Phone landscape keeps a desktop hero that cannot fit</h3>
+          <p><span class="label">Evidence.</span> At 852×393, both hero CTAs fall below the first viewport and the tall image panels are cut off. The single-column layout starts only at 760px, while the image minimum height remains 330px.</p>
+          <p><span class="label">Impact.</span> The primary action and visual hierarchy break on a common phone orientation, contrary to the fit-to-screen requirement.</p>
+          <p><span class="label">Recommendation.</span> Add a short-height/landscape layout: compact header, smaller title, side-by-side copy and one appropriately cropped image, or stack based on height rather than width alone.</p>
+          <p class="ref">Reference: <code>app/globals.css</code>, <code>hero-main</code>, <code>hero-image-primary</code>, and the <code>min-width: 761px / max-height: 720px</code> query.</p>
+        </article>
+
+        <article class="finding medium" id="r03">
+          <div class="finding-head"><span class="id">R03</span><span class="badge medium">Medium</span><span class="status">Confirmed at 768×1024</span></div>
+          <h3>The tablet hero is vertically stretched and horizontally cramped</h3>
+          <p><span class="label">Evidence.</span> At 768px the desktop split remains active. The text column has a large empty upper region, CTAs stack, the primary image dominates the height, and the secondary studio image becomes a narrow strip.</p>
+          <p><span class="label">Impact.</span> The composition feels unbalanced rather than editorial, and the secondary photograph loses useful detail.</p>
+          <p><span class="label">Recommendation.</span> Switch the hero to its stacked composition at a more suitable breakpoint or create a dedicated tablet grid with a single image.</p>
+          <p class="ref">Reference: <code>app/globals.css</code>, hero rules around the 760px breakpoint.</p>
+        </article>
+
+        <article class="finding medium" id="r04">
+          <div class="finding-head"><span class="id">R04</span><span class="badge medium">Medium</span><span class="status">Confirmed at 852×393</span></div>
+          <h3>The expanded landscape menu clips the booking CTA</h3>
+          <p><span class="label">Evidence.</span> The five links fit, but the bottom booking button is cut by the viewport. The expanded sticky header has no <code>max-height</code> or internal vertical scrolling.</p>
+          <p><span class="label">Impact.</span> The CTA and surrounding focus area are difficult to reach on short screens.</p>
+          <p><span class="label">Recommendation.</span> Cap the disclosure panel with <code>max-height: calc(100svh - var(--header-height))</code> and <code>overflow-y: auto</code>; use a compact link layout in landscape.</p>
+          <p class="ref">Reference: <code>app/globals.css</code>, <code>mobile-nav</code> and <code>mobile-nav-inner</code>.</p>
+        </article>
+
+        <article class="finding medium" id="r05">
+          <div class="finding-head"><span class="id">R05</span><span class="badge medium">Medium</span><span class="status">Confirmed by CSS and mobile render</span></div>
+          <h3>The mobile experience carousel does not explain that it is scrollable</h3>
+          <p><span class="label">Evidence.</span> Scrollbars are hidden, there is no visible “Swipe” cue, and the first card occupies 84–86vw. Depending on viewport and margins, the next-card peek is minimal.</p>
+          <p><span class="label">Impact.</span> Visitors can miss SUP Pilates and Retreats entirely.</p>
+          <p><span class="label">Recommendation.</span> Preserve a clear next-card peek and add one concise “Swipe to explore” cue. For non-touch users, add labelled previous/next buttons with disabled states. Do not add autoplay, play/pause buttons, or slide counters.</p>
+          <p class="ref">Reference: <code>app/globals.css</code>, <code>experience-grid</code> and <code>experience-card</code> below 760px.</p>
+        </article>
+
+        <article class="finding low" id="r06">
+          <div class="finding-head"><span class="id">R06</span><span class="badge low">Low</span><span class="status">Requirement mismatch</span></div>
+          <h3>Static card indices can be mistaken for slideshow numbers</h3>
+          <p><span class="label">Evidence.</span> The horizontally moving cards display 01, 02, and 03 above their titles.</p>
+          <p><span class="label">Impact.</span> They look like carousel pagination even though they are static content labels, conflicting with the requested no-numbers treatment.</p>
+          <p><span class="label">Recommendation.</span> Remove the numeric indices from the experience cards, at least in the mobile carousel. Keep the manual slider free of play/pause controls and pagination.</p>
+          <p class="ref">Reference: <code>experiences[].number</code> and <code>experience-meta</code> in <code>components/body-bliss-site.tsx</code>.</p>
+        </article>
+
+        <article class="finding medium" id="r07">
+          <div class="finding-head"><span class="id">R07</span><span class="badge medium">Medium</span><span class="status">Code-confirmed</span></div>
+          <h3>Mobile disclosure has resize and focus defects</h3>
+          <p><span class="label">Evidence.</span> If the menu opens at or below 960px and the viewport becomes wider, the toggle disappears but <code>menuOpen</code> stays true and no desktop rule hides the mobile panel. It can remain beneath the desktop header. Escape does not restore toggle focus, and manual anchor navigation scrolls without moving focus to the destination.</p>
+          <p><span class="label">Impact.</span> Resizing can leave duplicate navigation visible, while keyboard and screen-reader users can lose their position. A non-modal disclosure does not need a focus trap, but it does need predictable focus.</p>
+          <p><span class="label">Recommendation.</span> Close or definitively hide the mobile panel above 960px, restore toggle focus on Escape, and focus the destination heading or section after manual navigation.</p>
+          <p class="ref">Reference: <code>components/body-bliss-site.tsx</code>, menu effects and <code>closeMenu</code>; <code>app/globals.css</code>, the 960px navigation query.</p>
+        </article>
+
+        <article class="finding low" id="r08">
+          <div class="finding-head"><span class="id">R08</span><span class="badge low">Low</span><span class="status">Code-confirmed</span></div>
+          <h3>Desktop and mobile anchors use different navigation mechanisms</h3>
+          <p><span class="label">Evidence.</span> Desktop links rely on native hash scrolling. Mobile links prevent default, measure the header, force an instant scroll, and then call <code>history.pushState</code>.</p>
+          <p><span class="label">Impact.</span> Scroll speed, history entries, focus, and back-button behavior can differ by device. The extra timing logic is fragile and harder to maintain.</p>
+          <p><span class="label">Recommendation.</span> After device testing, consolidate on one anchor strategy and explicitly test Back/Forward, same-hash links, and reduced motion.</p>
+          <p class="ref">Reference: <code>components/body-bliss-site.tsx</code>, desktop nav versus <code>closeMenu</code>.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="visual">
+      <h2>Visual design, content &amp; interaction</h2>
+      <p class="section-intro">Eleven findings covering legibility, spacing, imagery, conversion content, and target sizes.</p>
+      <div class="findings">
+        <article class="finding high" id="u01">
+          <div class="finding-head"><span class="id">U01</span><span class="badge high">High</span><span class="status">Measured contrast</span></div>
+          <h3>Multiple text and UI color pairs fail WCAG AA</h3>
+          <p><span class="label">Evidence.</span> Coral <code>#f19988</code> measures <strong>1.97:1 on cream</strong>, <strong>2.18:1 on white</strong>, and <strong>2.42:1 on blue</strong>. It also measures 2.09:1 on cream-light and 1.69:1 on coral-light. Normal text requires 4.5:1; large text and meaningful UI boundaries generally require 3:1.</p>
+          <p><span class="label">More failing pairs.</span> Blue-dark on coral is 3.62:1 for CTA text; blue on coral-light is 4.08:1; pale blue <code>#e3e6ef</code> on blue is 4.22:1; <code>#d9deeb</code> location text on blue is 3.91:1; and white social icons on the coral hover background are 2.18:1.</p>
+          <p><span class="label">Impact.</span> Logo subtitles, active navigation, metadata, headings, muted copy, buttons, social hover states, and focus outlines can be difficult to perceive. Even the large coral headline misses 3:1 on cream.</p>
+          <p><span class="label">Recommendation.</span> Introduce surface-specific accessible tokens: darker text on light surfaces, lighter accents on blue, a stronger CTA foreground, and a two-color focus ring. Blue on cream (4.76:1), blue on cream-light (5.07:1), and white on blue (5.27:1) pass normal-text contrast.</p>
+          <p class="ref">Reference: <code>app/globals.css</code>, <code>brand-detail</code>, active nav, <code>hero-title</code>, <code>experience-meta</code>, and <code>:focus-visible</code>.</p>
+        </article>
+
+        <article class="finding medium" id="u02">
+          <div class="finding-head"><span class="id">U02</span><span class="badge medium">Medium</span><span class="status">Font and render confirmed</span></div>
+          <h3>Condensed all-caps body copy is tiring to scan</h3>
+          <p><span class="label">Evidence.</span> Bebas Neue Cyrillic is used for navigation, long headings, body copy, contact details, buttons, and metadata. Font inspection confirmed identical uppercase/lowercase outlines for tested letter pairs, so sentence-case paragraphs render as condensed capitals. Some captions and actionable labels drop to 10–13px.</p>
+          <p><span class="label">Impact.</span> Readability suffers most in the experience cards and on narrow screens. This conflicts with the goal of avoiding congestion.</p>
+          <p><span class="label">Recommendation.</span> Keep the required logo font, but improve body line length, size, and line-height; reduce competing lines of copy. If brand rules later allow, reserve Bebas for display text and use a highly readable companion for body copy.</p>
+          <p class="ref">Reference: global <code>body</code> typography and experience/community text rules in <code>app/globals.css</code>.</p>
+        </article>
+
+        <article class="finding medium" id="u03">
+          <div class="finding-head"><span class="id">U03</span><span class="badge medium">Medium</span><span class="status">Requirement conflict documented</span></div>
+          <h3>Many spacing values exceed the literal 5px limit</h3>
+          <p><span class="label">Evidence.</span> Structural padding reaches 96px, grid gaps reach 72px, text margins reach 28px, and card padding reaches 24px. See the complete inventory below.</p>
+          <p><span class="label">Impact.</span> The implementation does not meet a literal “no spacing over 5px” requirement. However, applying that cap to every margin and padding value would itself create severe congestion.</p>
+          <p><span class="label">Recommendation.</span> Apply 0–5px only to redundant section separation and inter-card gaps. Preserve accessible target sizes and deliberate typographic breathing room, or obtain explicit approval for a denser 5px system.</p>
+          <p class="ref">Reference: <code>app/globals.css</code> and the spacing inventory in this report. No values were changed during the audit.</p>
+        </article>
+
+        <article class="finding low" id="u04">
+          <div class="finding-head"><span class="id">U04</span><span class="badge low">Low</span><span class="status">Confirmed at 1280×720</span></div>
+          <h3>The contact section uses artificial vertical emptiness</h3>
+          <p><span class="label">Evidence.</span> Making the contact section viewport-height fixed the anchor problem, but the centered content begins roughly 200px below the section top on a 720px screen.</p>
+          <p><span class="label">Impact.</span> The footer feels sparse rather than compact and works against the request to fill space intentionally.</p>
+          <p><span class="label">Recommendation.</span> Reduce the forced height after unifying navigation, or distribute concise, useful contact content without adding paragraphs.</p>
+          <p class="ref">Reference: <code>contact</code>, <code>contact-main</code>, and <code>contact &gt; .shell</code>.</p>
+        </article>
+
+        <article class="finding medium" id="u05">
+          <div class="finding-head"><span class="id">U05</span><span class="badge medium">Medium</span><span class="status">Content/image mismatch</span></div>
+          <h3>The Mat Pilates card shows apparatus, not mat practice</h3>
+          <p><span class="label">Evidence.</span> The card promises mindful mat practice while the photo prominently shows a reformer, Cadillac, chairs, and other studio apparatus.</p>
+          <p><span class="label">Impact.</span> Visitors may expect equipment-based Reformer classes that are not described in the offering.</p>
+          <p><span class="label">Recommendation.</span> Use an original mat-session image if one becomes available. Otherwise label the photo accurately as the studio and avoid implying that apparatus is included in the mat service.</p>
+          <p class="ref">Reference: first item in <code>experiences</code>, <code>components/body-bliss-site.tsx</code>.</p>
+        </article>
+
+        <article class="finding medium" id="u06">
+          <div class="finding-head"><span class="id">U06</span><span class="badge medium">Medium</span><span class="status">Content/image mismatch</span></div>
+          <h3>The Community section shows an empty room and repeats the same asset</h3>
+          <p><span class="label">Evidence.</span> “More than a studio. A community.” uses an empty studio interior. The same portrait appears in the hero, Mat card, and Community section.</p>
+          <p><span class="label">Impact.</span> The section lacks human evidence of community and feels repetitive.</p>
+          <p><span class="label">Recommendation.</span> Reassign an existing group photograph to Community or add a properly licensed original community image. Avoid another copy of an already used file.</p>
+          <p class="ref">Reference: <code>community-image</code> and all uses of <code>pilates-practice.png</code>.</p>
+        </article>
+
+        <article class="finding low" id="u07">
+          <div class="finding-head"><span class="id">U07</span><span class="badge low">Low</span><span class="status">Design refinement</span></div>
+          <h3>Repeating the same arch on nearly every photograph weakens hierarchy</h3>
+          <p><span class="label">Evidence.</span> Hero panels, all three cards, and the community image use the same large rounded-top silhouette.</p>
+          <p><span class="label">Impact.</span> Sections become predictable and the hero loses its distinctive visual signature.</p>
+          <p><span class="label">Recommendation.</span> Keep the arch for the hero and one supporting area; use simpler editorial crops elsewhere. This is an art-direction refinement, not a functional defect.</p>
+          <p class="ref">Reference: <code>hero-image-*</code>, <code>experience-image</code>, and <code>community-image</code>.</p>
+        </article>
+
+        <article class="finding medium" id="u08">
+          <div class="finding-head"><span class="id">U08</span><span class="badge medium">Medium</span><span class="status">Code-confirmed</span></div>
+          <h3>Every experience sends the same generic WhatsApp request</h3>
+          <p><span class="label">Evidence.</span> Mat, SUP, and Retreat CTAs all use one message: “I’d like to join a Pilates session.” The accessible link names identify the experience, but the outgoing message does not.</p>
+          <p><span class="label">Impact.</span> Visitors must repeat their choice and the business receives less useful booking intent.</p>
+          <p><span class="label">Recommendation.</span> Generate a concise prefilled message per experience while keeping the same verified WhatsApp number.</p>
+          <p class="ref">Reference: <code>WHATSAPP_URL</code> and experience CTA mapping.</p>
+        </article>
+
+        <article class="finding medium" id="u09">
+          <div class="finding-head"><span class="id">U09</span><span class="badge medium">Medium</span><span class="status">Content gap</span></div>
+          <h3>Visitors lack essential booking decision information</h3>
+          <p><span class="label">Evidence.</span> The page provides no schedule, price, exact meeting area, session duration, level requirements, or what to bring for SUP.</p>
+          <p><span class="label">Impact.</span> Users cannot evaluate fit before starting a WhatsApp conversation, increasing friction and repetitive support questions.</p>
+          <p><span class="label">Recommendation.</span> Add only verified facts in compact rows or a small details area. Do not invent availability or add long paragraphs.</p>
+          <p class="ref">Reference: experience content and contact section.</p>
+        </article>
+
+        <article class="finding medium" id="u10">
+          <div class="finding-head"><span class="id">U10</span><span class="badge medium">Medium</span><span class="status">CSS-confirmed</span></div>
+          <h3>Some text-link targets are shorter than the recommended 44px</h3>
+          <p><span class="label">Evidence.</span> Inline text links rely on small font size and 7px vertical padding; card CTA height is driven by text and a top border rather than a 44px minimum.</p>
+          <p><span class="label">Impact.</span> “Start your practice,” “Follow our journey,” and card booking links can be harder to tap.</p>
+          <p><span class="label">Recommendation.</span> Give interactive text links a <code>min-height: 44px</code> without confusing that target size with the 5px spacing rule.</p>
+          <p class="ref">Reference: <code>text-link</code> and <code>experience-content &gt; a</code>.</p>
+        </article>
+
+        <article class="finding low" id="u11">
+          <div class="finding-head"><span class="id">U11</span><span class="badge low">Low</span><span class="status">Measured contrast</span></div>
+          <h3>The global focus outline is not consistently visible</h3>
+          <p><span class="label">Evidence.</span> The 2px coral outline inherits the same 1.97–2.42:1 contrast problems as coral text, depending on the background.</p>
+          <p><span class="label">Impact.</span> Keyboard focus can be difficult to locate, especially on cream and blue sections.</p>
+          <p><span class="label">Recommendation.</span> Use a high-contrast two-color focus ring or a context-safe outline that reaches at least 3:1 against adjacent colors.</p>
+          <p class="ref">Reference: global <code>:focus-visible</code>.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="accessibility">
+      <h2>Accessibility &amp; resilience</h2>
+      <p class="section-intro">Four additional issues not already covered by navigation and contrast.</p>
+      <div class="findings">
+        <article class="finding high" id="a01">
+          <div class="finding-head"><span class="id">A01</span><span class="badge high">High</span><span class="status">SSR markup confirmed</span></div>
+          <h3>Most content is hidden if JavaScript or hydration fails</h3>
+          <p><span class="label">Evidence.</span> Server-rendered hero lines start at <code>translateY(110%)</code>; hero copy and images start at opacity 0; every <code>Reveal</code> and experience card also starts at opacity 0.</p>
+          <p><span class="label">Impact.</span> A script failure, blocked bundle, or hydration error leaves the page visually blank or incomplete even though the HTML contains the content.</p>
+          <p><span class="label">Recommendation.</span> Make content visible by default and opt into hidden animation states only after JavaScript is active. Include a no-script/reduced-motion-safe rendering path.</p>
+          <p class="ref">Reference: <code>Reveal</code>, hero motion variants, and experience-card initial states in <code>components/body-bliss-site.tsx</code>.</p>
+        </article>
+
+        <article class="finding medium" id="a02">
+          <div class="finding-head"><span class="id">A02</span><span class="badge medium">Medium</span><span class="status">Code-confirmed</span></div>
+          <h3>The carousel lacks an accessible region and keyboard guidance</h3>
+          <p><span class="label">Evidence.</span> The horizontal scroller is a generic div with hidden scrollbars and no accessible label or keyboard instruction. Tab focus can reach offscreen card links, but the interaction model is not communicated.</p>
+          <p><span class="label">Impact.</span> Keyboard and screen-reader users may not understand that more experiences exist offscreen.</p>
+          <p><span class="label">Recommendation.</span> Label the region, preserve focus-driven scrolling, and add concise instructions plus labelled previous/next buttons for keyboard and non-touch users. No autoplay means no play/pause control or position/total counter is required.</p>
+          <p class="ref">Reference: <code>experience-grid</code> markup and mobile overflow CSS.</p>
+        </article>
+
+        <article class="finding low" id="a03">
+          <div class="finding-head"><span class="id">A03</span><span class="badge low">Low</span><span class="status">Markup-confirmed</span></div>
+          <h3>Some ARIA labels are placed on generic containers</h3>
+          <p><span class="label">Evidence.</span> “Our principles” and “Social media” are labels on generic div elements, which do not reliably create a named landmark or group.</p>
+          <p><span class="label">Impact.</span> The intended grouping may not be announced consistently.</p>
+          <p><span class="label">Recommendation.</span> Use semantic elements such as a labeled list, <code>role="group"</code>, or a social navigation landmark where appropriate.</p>
+          <p class="ref">Reference: <code>hero-principles</code> and <code>social-links</code>.</p>
+        </article>
+
+        <article class="finding medium" id="a04">
+          <div class="finding-head"><span class="id">A04</span><span class="badge medium">Medium</span><span class="status">Accessibility tree observed</span></div>
+          <h3>Block-level title fragments can lose inter-word spacing</h3>
+          <p><span class="label">Evidence.</span> Browser text snapshots exposed <code>PilatesBeyond theStudio</code>, <code>Move. Connect.Belong.</code>, and <code>More than a studio.A community.</code> because adjacent spans have no explicit whitespace.</p>
+          <p><span class="label">Impact.</span> Some assistive technology can announce run-together headings.</p>
+          <p><span class="label">Recommendation.</span> Add intentional accessible whitespace or an <code>aria-label</code> containing the complete natural heading, while keeping the visual line structure.</p>
+          <p class="ref">Reference: hero title and section-heading span markup.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="performance">
+      <h2>Images, performance &amp; Vercel</h2>
+      <p class="section-intro">The current optimizer delivers efficient images. The future goal is to retain that efficiency without consuming Vercel’s hosted optimization quota.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Asset</th><th>Source in public</th><th>Measured 1080px AVIF response</th><th>Audit meaning</th></tr></thead>
+          <tbody>
+            <tr><td><code>pilates-practice.png</code></td><td>2,015,293 bytes</td><td>66,183 bytes</td><td>Excellent optimized transfer; large source and portrait PNG need replacement.</td></tr>
+            <tr><td><code>pilates-studio.jpg</code></td><td>911,608 bytes</td><td>41,273 bytes</td><td>Good optimized transfer; source also used as the heavy OG image.</td></tr>
+            <tr><td><code>pilates-community.jpg</code></td><td>710,492 bytes</td><td>35,868 bytes</td><td>Good optimized transfer; no second original download is needed.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="findings">
+        <article class="finding medium" id="p01">
+          <div class="finding-head"><span class="id">P01</span><span class="badge medium">Medium</span><span class="status">Configuration requirement gap</span></div>
+          <h3>The project still depends on Next.js/Vercel runtime image optimization</h3>
+          <p><span class="label">Evidence.</span> <code>next.config.ts</code> defines AVIF/WebP formats but not <code>unoptimized: true</code>. Measured responses come from <code>/_next/image</code>.</p>
+          <p><span class="label">Impact.</span> On Vercel this consumes image-optimization quota and can add first-request processing latency. Setting the flag now without a derivative pipeline would serve the heavy originals.</p>
+          <p><span class="label">Recommendation.</span> First generate and verify local responsive files, then merge <code>unoptimized: true</code> into the existing image configuration. Do not make that change before the assets are ready.</p>
+          <p class="ref">Reference: <code>next.config.ts</code>. No configuration was changed during this audit.</p>
+        </article>
+
+        <article class="finding medium" id="p02">
+          <div class="finding-head"><span class="id">P02</span><span class="badge medium">Medium</span><span class="status">Measured on disk</span></div>
+          <h3>Public source images occupy about 3.5 MB and have no static derivative pipeline</h3>
+          <p><span class="label">Evidence.</span> The three photos total 3,637,393 bytes. The portrait alone is a 2.0 MB PNG. No locally generated responsive AVIF/WebP set exists.</p>
+          <p><span class="label">Impact.</span> Source storage is unnecessarily high, and a direct switch to unoptimized delivery would severely regress transfer size.</p>
+          <p><span class="label">Recommendation.</span> Convert the existing local files once, strip metadata, avoid upscaling, and remove heavy deploy copies only after verifying replacements. Do not download the originals again. During conversion, use semantic names such as <code>sup-sunrise</code>, <code>ocean-community</code>, and <code>studio-apparatus</code>; the current <code>pilates-studio.jpg</code> actually depicts SUP.</p>
+          <p class="ref">Reference: <code>public/images/</code>. <code>sharp@0.35.5</code> is present transitively through Next.js.</p>
+        </article>
+
+        <article class="finding medium" id="p03">
+          <div class="finding-head"><span class="id">P03</span><span class="badge medium">Medium</span><span class="status">Architecture-confirmed</span></div>
+          <h3>The entire page is one client-side component</h3>
+          <p><span class="label">Evidence.</span> <code>BodyBlissSite</code> has a top-level <code>"use client"</code> and contains navigation, all static content, all cards, contact information, and every animation. The existing production output contains 636,517 bytes of modern JavaScript across six scripts (approximately 195,443 bytes gzip), plus 19,837 bytes of CSS (approximately 4,610 bytes gzip).</p>
+          <p><span class="label">Impact.</span> Static marketing content is included in the hydration boundary, increasing JavaScript and making animation failures more consequential.</p>
+          <p><span class="label">Recommendation.</span> Keep static sections in server components; isolate the header, mobile disclosure, hero motion, and small reveal wrappers into focused client components.</p>
+          <p class="ref">Reference: <code>app/page.tsx</code> and <code>components/body-bliss-site.tsx</code>.</p>
+        </article>
+
+        <article class="finding low" id="p04">
+          <div class="finding-head"><span class="id">P04</span><span class="badge low">Low</span><span class="status">Markup-confirmed</span></div>
+          <h3>Both hero photographs receive priority treatment</h3>
+          <p><span class="label">Evidence.</span> The primary and secondary hero images both use <code>priority</code>; the primary also uses <code>loading="eager"</code>.</p>
+          <p><span class="label">Impact.</span> Two preload/high-priority requests can compete for early bandwidth, especially on mobile where the secondary image is small.</p>
+          <p><span class="label">Recommendation.</span> Reserve high fetch priority for the actual LCP image. Load the secondary panel eagerly at normal/low priority if it remains above the fold.</p>
+          <p class="ref">Reference: hero <code>Image</code> elements.</p>
+        </article>
+
+        <article class="finding medium" id="p05">
+          <div class="finding-head"><span class="id">P05</span><span class="badge medium">Medium</span><span class="status">Code and local-cache confirmed</span></div>
+          <h3>Responsive <code>sizes</code> declarations disagree with the actual layouts</h3>
+          <p><span class="label">Evidence.</span> Experience cards switch at 760px but declare 100vw only at 700px, under-selecting between 701–760px. Philosophy, Community, and Hero overestimate slots between 761–800px because their <code>sizes</code> changes at 800px while the layouts remain two-column until 760px. Viewport-based values also keep growing after the shell reaches its 1400px cap.</p>
+          <p><span class="label">Additional waste.</span> The 1122px portrait receives candidates through 3840px. The local optimizer cache contains two byte-identical 1122×1402 AVIF files of 70,668 bytes each; this proves duplicate large-request variants locally, not persistent Vercel storage.</p>
+          <p><span class="label">Impact.</span> Some images are unnecessarily soft, while others consume excess bandwidth and optimization work.</p>
+          <p><span class="label">Recommendation.</span> Align every <code>sizes</code> declaration with the real 460/760/960/1100px layouts, cap wide-screen slot widths, and emit only referenced static variants. Never upscale the 1122px original.</p>
+          <p class="ref">Reference: all <code>Image sizes</code> declarations, the 760px CSS query, and existing local image cache.</p>
+        </article>
+
+        <article class="finding low" id="p06">
+          <div class="finding-head"><span class="id">P06</span><span class="badge low">Low</span><span class="status">Metadata-confirmed</span></div>
+          <h3>The social-sharing image is heavy and has the wrong composition for a standard feed card</h3>
+          <p><span class="label">Evidence.</span> Open Graph references the original 2400×1800, 911 KB sunrise JPEG rather than a dedicated 1200×630 asset.</p>
+          <p><span class="label">Impact.</span> Social crawlers download the full source, and automatic cropping can cut off the group.</p>
+          <p><span class="label">Recommendation.</span> Create one art-directed 1200×630 JPEG, targeting roughly 80–120 KB with safe central composition.</p>
+          <p class="ref">Reference: <code>app/layout.tsx</code>, <code>openGraph.images</code>.</p>
+        </article>
+
+        <article class="finding low" id="p07">
+          <div class="finding-head"><span class="id">P07</span><span class="badge low">Low</span><span class="status">Observed during first wide-screen load</span></div>
+          <h3>Hero image placeholders can remain blank during first processing</h3>
+          <p><span class="label">Evidence.</span> Initial wide-screen and landscape captures showed solid beige panels before the photographs appeared on a later capture.</p>
+          <p><span class="label">Impact.</span> The hero temporarily loses its main visual content. This is a loading-presentation issue, not a layout-shift finding; the containers held their dimensions.</p>
+          <p><span class="label">Recommendation.</span> Precomputed static derivatives remove runtime conversion work. Consider a tiny local placeholder and prioritize only the LCP request.</p>
+          <p class="ref">Reference: hero image delivery and <code>hero-image</code> placeholder background.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="spacing">
+      <h2>Spacing inventory &amp; the 5px rule</h2>
+      <p class="section-intro">The literal requirement is not met. The table identifies where the excess occurs and what should—and should not—be treated as unwanted spacing during implementation.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Area</th><th>Current values</th><th>Assessment</th><th>Implementation direction</th></tr></thead>
+          <tbody>
+            <tr><td>External section separation</td><td>Sections directly adjoin; no shared external gap utility</td><td class="pass">Already within 0–5px</td><td>Keep. Do not add decorative section margins.</td></tr>
+            <tr><td>Header and brand</td><td>70–82px header; 7px brand-detail margin; 18–38px nav gaps</td><td class="warn">Over 5px</td><td>Reduce redundant gaps only; retain a usable header and 44px toggle.</td></tr>
+            <tr><td>Hero structure</td><td>22–30px block padding; 24–72px grid gaps</td><td class="fail">Major spacing contributor</td><td>Rework the grid rather than blindly shrinking every value to 5px.</td></tr>
+            <tr><td>Hero typography and CTA</td><td>18–24px margins; 13–26px CTA gaps</td><td class="warn">Over 5px</td><td>Use a deliberate compact hierarchy; avoid colliding labels and buttons.</td></tr>
+            <tr><td>Hero images and principles</td><td>12px visual gaps; 11–24px principle padding</td><td class="warn">Over 5px</td><td>Visual grid gaps can move to 5px; preserve caption readability.</td></tr>
+            <tr><td>Philosophy</td><td>43–96px content padding; 24–28px text/list margins; 10–14px item gaps</td><td class="fail">Large responsive padding</td><td>Reduce outer padding first; do not compress line-height or target size.</td></tr>
+            <tr><td>Experiences</td><td>32–52px section padding; 12–18px card gaps; 12–24px card padding</td><td class="fail">Over 5px throughout</td><td>Use 5px between cards if required, then simplify content before reducing internal padding further.</td></tr>
+            <tr><td>Community</td><td>34–96px area padding; 22–25px text/list margins; 8–16px value gaps</td><td class="fail">Over 5px</td><td>Address outer spacing and narrow value columns together.</td></tr>
+            <tr><td>Contact and footer</td><td>26–52px section padding; 34–64px main gaps; 23–48px detail/footer spacing</td><td class="fail">Over 5px</td><td>Remove artificial vertical emptiness; keep contact links legible and tappable.</td></tr>
+            <tr><td>Touch targets, line-height, radii, image heights</td><td>43–48px buttons, variable line-height, large arches and media panels</td><td class="pass">Not redundant section gaps</td><td>Do not shrink accessible targets or typography merely to satisfy a 5px spacing cap.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout"><strong>UX warning:</strong> a universal 5px maximum for every margin and padding conflicts with the request to avoid congestion. The safe interpretation is 0–5px for section/inter-component separation, with intentional internal spacing. The audit makes no assumption and changes no values.</div>
+    </section>
+
+    <section id="optimization">
+      <h2>Future Vercel optimization plan</h2>
+      <p class="section-intro">This is an implementation plan only. It preserves original assets, avoids hosted image-optimization quota, and prevents a direct switch to multi-megabyte source delivery.</p>
+      <ol class="steps">
+        <li><strong>Use the existing local originals.</strong> Do not redownload the site assets and do not create another source tree. Current files are already in <code>public/images</code>.</li>
+        <li><strong>Generate only useful widths.</strong> Suggested starting points: 640, 960, and 1440px for landscape images; 480, 800, and 1122px for the portrait. Never upscale. Adjust from the rendered <code>sizes</code> audit.</li>
+        <li><strong>Create AVIF and WebP derivatives locally.</strong> Start around AVIF quality 45–55 and WebP quality 70–78, then inspect the actual photos. Strip metadata. The measured 36–66 KB AVIF responses prove that efficient delivery is achievable.</li>
+        <li><strong>Avoid duplicate deployment storage.</strong> Replace public originals only after comparing outputs. If original masters must be retained, keep one master set outside the deployed public directory; do not commit both masters and redundant conversion inputs.</li>
+        <li><strong>Use responsive native presentation.</strong> The installed Next.js version returns no responsive <code>srcSet</code> or <code>sizes</code> when unoptimized is enabled, and <code>sizes</code> alone never resizes a file. Use <code>&lt;picture&gt;</code>/<code>&lt;source srcset&gt;</code> or an equivalent local responsive component with explicit width/height or aspect ratio.</li>
+        <li><strong>Preserve loading priorities.</strong> High fetch priority only for the LCP image; normal/low priority for the secondary hero image; <code>loading="lazy"</code> and <code>decoding="async"</code> below the fold.</li>
+        <li><strong>Then merge the Next.js setting.</strong> Apply this only after the derivative markup is working. The unrelated existing <code>formats</code> setting is retained here as requested, although it has no effect when unoptimized delivery is enabled.</li>
+      </ol>
+      <pre><code>const nextConfig: NextConfig = {
+  images: {
+    formats: ["image/avif", "image/webp"],
+    unoptimized: true,
+  },
+};
+
+export default nextConfig;</code></pre>
+      <div class="callout">
+        <strong>Delivery acceptance checks:</strong> no <code>/_next/image</code> requests; no multi-megabyte image responses; correct DPR selection; no layout shift; no blank below-fold loads; dedicated 1200×630 OG JPEG; no play/pause controls; no carousel counters; and no new large asset duplicates.
+      </div>
+      <p class="section-intro"><strong>Tooling note:</strong> <code>sharp@0.35.5</code> is available through Next.js. For a reproducible conversion script, declare tooling intentionally during implementation rather than relying silently on a transitive dependency.</p>
+    </section>
+
+    <section id="seo">
+      <h2>SEO &amp; deployment refinements</h2>
+      <div class="findings">
+        <article class="finding low" id="s01">
+          <div class="finding-head"><span class="id">S01</span><span class="badge low">Low</span><span class="status">Metadata-confirmed</span></div>
+          <h3>No explicit canonical URL</h3>
+          <p><span class="label">Evidence.</span> Metadata defines a base URL and Open Graph URL, but no <code>alternates.canonical</code>.</p>
+          <p><span class="label">Recommendation.</span> Add the production canonical when deployment metadata is updated, especially if query parameters and preview URLs are shared.</p>
+          <p class="ref">Reference: <code>app/layout.tsx</code>.</p>
+        </article>
+        <article class="finding low" id="s02">
+          <div class="finding-head"><span class="id">S02</span><span class="badge low">Low</span><span class="status">Project structure confirmed</span></div>
+          <h3>No sitemap or robots route</h3>
+          <p><span class="label">Evidence.</span> The app contains no sitemap or robots implementation.</p>
+          <p><span class="label">Recommendation.</span> Add a minimal single-URL sitemap and permissive robots route for the production domain. This is an SEO improvement, not a current indexing block.</p>
+          <p class="ref">Reference: <code>app/</code>.</p>
+        </article>
+        <article class="finding low" id="s03">
+          <div class="finding-head"><span class="id">S03</span><span class="badge low">Low</span><span class="status">Content/metadata gap</span></div>
+          <h3>No structured local business data or complete location data</h3>
+          <p><span class="label">Evidence.</span> The visible location is only “Bali, Indonesia,” and no structured organization/local-business markup is present.</p>
+          <p><span class="label">Recommendation.</span> Add structured data only after receiving a real address or service area and verified business details. Do not fabricate a street address for SEO.</p>
+          <p class="ref">Reference: contact section and <code>app/layout.tsx</code>.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="verification">
+      <h2>Responsive results, strengths &amp; limits</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Viewport</th><th>Result</th><th>Observed behavior</th></tr></thead>
+          <tbody>
+            <tr><td>1280×720 desktop</td><td class="pass">Strong baseline</td><td>Hero and cards align; section anchors sit below the sticky header; no section overlap observed.</td></tr>
+            <tr><td>1920×1080 desktop</td><td class="warn">Works with loading caveat</td><td>Shell remains contained; large hero imagery dominates; first capture showed blank image placeholders.</td></tr>
+            <tr><td>768×1024 tablet</td><td class="fail">Hero needs revision</td><td>Cramped text column, stacked CTAs, tall primary image, narrow secondary strip. Experience cards remain aligned.</td></tr>
+            <tr><td>393×852 phone portrait</td><td class="warn">Good visual baseline</td><td>Images and CTAs remain contained; carousel discoverability and touch verification remain open.</td></tr>
+            <tr><td>852×393 phone landscape</td><td class="fail">Responsive failure</td><td>Hero CTAs below fold, image panels cropped, expanded menu booking CTA clipped.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 style="margin-top: 24px;">What already works well</h3>
+      <ul class="checks">
+        <li>Original visual palette and local logo font are preserved.</li>
+        <li>Original photos are stored locally; no hotlink dependency.</li>
+        <li>The font is only about 24 KB and is preloaded.</li>
+        <li>Current 1080px AVIF responses are efficiently compressed.</li>
+        <li>Below-fold Next.js images default to lazy loading.</li>
+        <li>Image containers hold their dimensions, limiting layout shift.</li>
+        <li>Heading order and primary contact links are present.</li>
+        <li>External links use <code>rel="noreferrer"</code>.</li>
+        <li>No autoplay exists, so no play/pause control is needed.</li>
+        <li><code>node_modules</code> and <code>.next</code> are ignored for deployment.</li>
+      </ul>
+      <div class="callout">
+        <strong>Audit limits:</strong> testing used the local production build and browser emulation, not a deployed Vercel project or a physical-device lab. Synthetic mobile taps failed in the emulator, while keyboard navigation worked; real touch behavior remains the most important verification item. No Lighthouse score is claimed. No real schedule, price, address, or instructor facts were invented.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell">Body Bliss Bali · Standalone UI/UX and Vercel audit · Read-only review · Report file: <code>vercel-ui-ux-audit.html</code></div>
+  </footer>
+</body>
+</html>

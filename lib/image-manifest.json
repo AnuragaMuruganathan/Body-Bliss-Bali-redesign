@@ -1,0 +1,34 @@
+{
+  "sup-sunrise": {
+    "width": 2400,
+    "height": 1800,
+    "widths": [
+      640,
+      960,
+      1440,
+      1920
+    ],
+    "placeholder": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADwBACdASoYABIAPxF+tVWsJ6SjKAgBgCIJYwC2yA64Po1iw/fymJeAsYQquJs83AAA+cn38F35FA0Ik9fAKjqlOo+QS8DtKGjUMOJuy02er8OPUzxoeFg5t27Hb1h9MrPmbJRVrLIweBUz/0bKeqelABcAAA=="
+  },
+  "studio-apparatus": {
+    "width": 1122,
+    "height": 1402,
+    "widths": [
+      480,
+      800,
+      1122
+    ],
+    "placeholder": "data:image/webp;base64,UklGRtgAAABXRUJQVlA4IMwAAAAwBQCdASoYAB4APxFwr1AsJiQisAgBgCIJQBBOANtVN4OjRQhNfyKFam8iQQj/G6CDAADZyoiYhEImPMpe4ihOzIn+L12weNY4SClhqIEY/j7gCh+K5MRs2MO8428Qpnpa10Wm5enJOZn1NbFb+rzR57z2yC8+sYNWh6JLEnP4M+DbqpRcCy6vvcxAF+pwNeKeayWy9Q4GC2h56oBD+adpR9DcJwlqeVm/zJ3KVu0EJY0ceT1ZkPvD+YB9PeuS4A0AdM5yWrf5SKiYAAA="
+  },
+  "ocean-community": {
+    "width": 2400,
+    "height": 1800,
+    "widths": [
+      640,
+      960,
+      1440,
+      1920
+    ],
+    "placeholder": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAACQBACdASoYABIAPxFytFCsJqUiqA1RgCIJZwDE2BEN/xcIQ5XniBQjCs9ptwAA/FL1uEl8JPM1//mwra+MdVZguXV+43AL/ap6guhB6r4vfACNlKcIvsEtdhn11qErc+gSEuwAAAA="
+  }
+}
